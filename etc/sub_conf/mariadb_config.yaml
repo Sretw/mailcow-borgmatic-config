@@ -1,0 +1,6 @@
+- name: ${DBNAME}
+  username: ${DBUSER}
+  password: ${DBPASS}
+  options: "--default-character-set=utf8mb4 --skip-ssl"
+  list_options: "--skip-ssl"
+  restore_options: "--skip-ssl"

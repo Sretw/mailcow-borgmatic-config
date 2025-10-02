@@ -1,0 +1,5 @@
+- /mnt/source/vmail
+- /mnt/source/crypt
+- /mnt/source/redis
+- /mnt/source/rspamd
+- /mnt/source/postfix

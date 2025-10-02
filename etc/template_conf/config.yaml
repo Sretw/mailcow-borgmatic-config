@@ -1,0 +1,27 @@
+source_directories:
+  - /mnt/source/vmail
+  - /mnt/source/crypt
+  - /mnt/source/redis
+  - /mnt/source/rspamd
+  - /mnt/source/postfix
+repositories:
+  - path: ssh://umzyvevf@umzyvevf.repo.borgbase.com/./repo
+    label: borgbase-mailcow
+
+exclude_patterns:
+  - "/mnt/source/postfix/public/"
+  - "/mnt/source/postfix/private/"
+  - "/mnt/source/rspamd/rspamd.sock"
+
+keep_hourly: 24
+keep_daily: 7
+keep_weekly: 4
+keep_monthly: 6
+
+mariadb_databases:
+  - name: ${DBNAME}
+    username: ${DBUSER}
+    password: ${DBPASS}
+    options: "--default-character-set=utf8mb4 --skip-ssl"
+    list_options: "--skip-ssl"
+    restore_options: "--skip-ssl"

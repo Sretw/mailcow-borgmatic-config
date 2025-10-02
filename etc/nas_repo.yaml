@@ -1,0 +1,32 @@
+source_directories:
+  !include ./sub_conf/sources_config.yaml
+
+repositories:
+  - path: ssh://borgwarehouse@192.168.50.228:3022/./5962c619
+    label: nas-mailcow
+
+exclude_patterns:
+  - "/mnt/source/postfix/public/"
+  - "/mnt/source/postfix/private/"
+  - "/mnt/source/rspamd/rspamd.sock"
+
+# Deprecated    
+# storage:
+archive_name_format: '{hostname}-nas-{now}'
+
+# Deprecated
+# retention:
+keep_hourly: 24
+keep_daily: 7
+keep_weekly: 4
+keep_monthly: 6
+
+# Deprecated
+# consistency:
+checks:
+  - name: repository
+  - name: archives
+    frequency: 1 weeks
+
+mariadb_databases:
+  !include ./sub_conf/mariadb_config.yaml
